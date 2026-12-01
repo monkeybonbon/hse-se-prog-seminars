@@ -21,7 +21,7 @@ int second_max(const int a[], size_t n){
                 int temp = max;
                 max = a[i];
                 predmax = temp;
-            } else if (a[i] > predmax){
+            } else if (a[i] > predmax && (a[i] != max)){
                 predmax = a[i];
             }
         }
