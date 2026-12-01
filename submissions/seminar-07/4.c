@@ -1,0 +1,1 @@
+// double и int. ари ... идет повышение степеней, их short в int, из flout в double
