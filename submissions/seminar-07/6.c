@@ -7,12 +7,10 @@ static int total;
 int main(void)
 {
 
-    add_to_total(5);
-    add_to_total(-2);
+    printf("%d\n", add_to_total(5));
+    printf("%d\n", add_to_total(-2));
     reset_total();
-    add_to_total(4);
-
-
+    printf("%d\n", add_to_total(4));
     return 0;
 }
 
