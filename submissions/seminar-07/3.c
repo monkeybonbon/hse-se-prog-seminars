@@ -8,3 +8,6 @@ int main(void) {
     printf("%d\n", value);
     printf("%d\n", step());
     return 0;
+}
+
+/* 101 10 102 */
