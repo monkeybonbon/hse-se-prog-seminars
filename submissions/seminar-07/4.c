@@ -1,0 +1,1 @@
+//Нужно передать float и short int, т. к. 1.5f - float, а (short)7 - short; 
