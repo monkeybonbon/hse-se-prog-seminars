@@ -1,14 +1,16 @@
-1 балл
-
-Напишите в одном файле две функции.
-
-Копировать
-int add_to_total(int delta);
-void reset_total(void);
-В начале итог равен нулю. add_to_total прибавляет delta и возвращает новый итог. reset_total обнуляет его. Обе функции работают с одной переменной на уровне файла. Её имя должно быть доступно только в этом файле. Гарантируется, что итог всегда помещается в int.
-
-Копировать
-add_to_total(5) → 5
-add_to_total(-2) → 3
-reset_total()
-add_to_total(4) → 4
+#include <stdio.h>
+static int total = 0;
+int add_to_total(int delta) {
+    total += delta;
+    return total;
+}
+   
+void reset_total(void) {
+    total = 0;
+}
+int main(void) {
+    add_to_total(5);
+    add_to_total(-2);
+    reset_total();
+    add_to_total(4);
+}
