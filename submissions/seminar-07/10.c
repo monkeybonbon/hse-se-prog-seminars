@@ -1,6 +1,5 @@
 #include <stdarg.h>
 #include <stdio.h>
-
 int debug_ints(int count, ...)
 {
     va_list ap;
@@ -30,7 +29,6 @@ int debug_ints(int count, ...)
     rez += k;
     return rez;
 }
-
 int main(void)
 {
     int n = debug_ints(3, 7, -2, 10);
