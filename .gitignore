@@ -8,4 +8,4 @@ playwright-report/
 .local/
 *.tsbuildinfo
 .env*
-*answers*
+*answers*.DS_Store
