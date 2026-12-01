@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import config from '../../site.config.json';
 import type { Seminar, SubmissionReport } from '../types';
 import { GitInstructions } from '../components/GitInstructions';
+import { Grades, gradeGroups, normalizeGroup } from '../components/Grades';
 
 const formatDate = (value: string | null) => value ? new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value)) : '—';
 const taskNumbers = (seminar: Seminar) => seminar.taskIds || Array.from({ length: seminar.taskCount }, (_, i) => String(i + 1));
@@ -26,16 +27,18 @@ export function Submissions({ seminars }: { seminars: Seminar[] }) {
   }
   useEffect(() => { void load(); const timer = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(timer); }, []);
   const stale = !report?.updatedAt || now - Date.parse(report.updatedAt) > config.reportStaleMinutes * 60000;
-  const groups = [...new Set(report?.students.map(student => student.group) || [])].sort();
+  const groups = [...new Set([...gradeGroups, ...(report?.students.map(student => normalizeGroup(student.group)) || [])])].sort();
   const visible = seminarId ? seminars.filter(seminar => seminar.id === seminarId) : seminars;
-  const students = report?.students.filter(student => (!group || student.group === group) && `${student.surname} ${student.branch}`.toLowerCase().includes(search.toLowerCase())) || [];
+  const students = report?.students.filter(student => (!group || normalizeGroup(student.group) === group) && `${student.surname} ${student.branch}`.toLowerCase().includes(search.toLowerCase())) || [];
   return <>
     <span className="eyebrow">ПРАКТИКА / ВЕТКИ РЕПОЗИТОРИЯ</span><h1>Сдача заданий</h1>
-    <p className="lead">Все решения — в своей ветке. Здесь видно, какие файлы уже загружены.</p>
-    <div className="notice"><strong>Загружено ≠ принято.</strong> Таблица показывает наличие файлов. Проверка правильности решений проводится отдельно.</div>
+    <p className="lead">Результаты проверки по семинарам и файлы решений в студенческих ветках.</p>
+    <div className="notice"><strong>Загружено ≠ принято.</strong> Баллы находятся в таблице результатов; таблица загруженных решений показывает только наличие файлов.</div>
     <div className="report-info"><span>Обновлено: {formatDate(report?.updatedAt || null)}</span><button onClick={load} disabled={loading}>{loading ? 'Загрузка…' : '↻ Обновить данные'}</button></div>
     {(error || report?.status === 'unavailable' || report?.status === 'partial' || stale && report) && <p className="warning" role="status">{error || (report?.status === 'unavailable' ? 'Не удалось получить актуальные данные GitHub. Ниже последний доступный отчёт.' : report?.status === 'partial' ? 'Данные некоторых веток недоступны. Для них статус сдачи неизвестен.' : 'Отчёт устарел. Дождитесь следующего запуска GitHub Actions.')} {report?.attemptedAt && `Последняя попытка: ${formatDate(report.attemptedAt)}.`}</p>}
     <div className="report-filters"><label>Группа<select aria-label="Группа" value={group} onChange={event => setGroup(event.target.value)}><option value="">Все группы</option>{groups.map(item => <option key={item}>{item}</option>)}</select></label><label>Семинар<select aria-label="Семинар" value={seminarId} onChange={event => setSeminarId(event.target.value)}><option value="">Все семинары</option>{seminars.map(item => <option value={item.id} key={item.id}>{item.title}</option>)}</select></label><label>Студент<input value={search} onChange={event => setSearch(event.target.value)} placeholder="Поиск по фамилии" /></label></div>
+    <Grades group={group} search={search} seminarId={seminarId} />
+    <h2>Загруженные решения</h2>
     <div className="table-scroll submission-table" tabIndex={0} aria-label="Таблица загруженных решений"><table>
       <thead><tr><th rowSpan={2}>Студент / ветка</th>{visible.map(seminar => <th key={seminar.id} colSpan={Math.max(1, seminar.taskCount)}>{seminar.title}</th>)}<th rowSpan={2}>Последний commit</th></tr><tr>{visible.flatMap(seminar => seminar.taskCount ? taskNumbers(seminar).map(id => <th key={`${seminar.id}-${id}`}>№ {id}</th>) : [<th key={seminar.id}>Нет заданий</th>])}</tr></thead>
       <tbody>{students.map(student => <tr key={student.branch}><th><span>{student.surname}</span><small>{student.group}</small>{student.sha ? <a href={`https://github.com/${config.repository}/tree/${student.sha}`} target="_blank" rel="noreferrer">{student.branch} ↗</a> : <small>{student.branch} · ветка не найдена</small>}</th>{visible.flatMap(seminar => seminar.taskCount ? taskNumbers(seminar).map(id => {

@@ -1,0 +1,18 @@
+.grades-section { margin: 1.5rem 0 2rem; }
+.grades-section h2 { margin-top: 1rem; }
+.grades-caption, .grades-updated { font-size: .875rem; line-height: 1.6; }
+.grades-table { border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+.grades-table table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.grades-table th, .grades-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.grades-table thead th { background: var(--sidebar); color: var(--wine); }
+.grades-table th:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: var(--paper); min-width: 10rem; }
+.grades-table thead th:first-child { background: var(--sidebar); z-index: 2; }
+.grades-table tbody th span, .grades-table tbody th small { display: block; }
+.grades-table tbody th small { font-size: .8rem; color: var(--muted); font-weight: normal; margin-top: .2rem; }
+.grades-table tbody tr:hover td { background: #e6cddc40; }
+.grades-table tbody tr:last-child th, .grades-table tbody tr:last-child td { border-bottom: 0; }
+.grades-table td a { text-decoration: none; padding: .3rem 0; display: inline-block; }
+.grades-table td a:hover strong { text-decoration: underline; }
+.grade-maximum, .grade-pending { color: var(--muted); }
+.grade-total { background: #e6cddc40; }
+@media (max-width: 720px) { .grades-table th, .grades-table td { padding: .7rem .75rem; } }
