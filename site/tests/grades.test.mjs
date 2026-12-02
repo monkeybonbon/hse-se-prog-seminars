@@ -17,7 +17,8 @@ test('grade snapshot has distinct students, explicit zeroes and only checked sem
   const vikhanskiy = grades.students.find(s => s.id === 'BPI2651_Vikhanskiy');
   assert.equal(vikhanskiy.results['seminar-06'].score, 3.25);
   assert.equal(vikhanskiy.results['seminar-04'], undefined);
-  assert.equal(grades.students.find(s => s.id === 'BPI2610_Ageev').results['seminar-06'].score, 0);
+  assert.equal(grades.students.find(s => s.id === 'BPI2610_Ageev').results['seminar-06'].score, 10);
+  assert.equal(grades.students.find(s => s.id === 'BPI2610_Kononov').results['seminar-06'].score, 0);
   assert.equal(grades.students.filter(s => s.id.endsWith('_Mohtashami')).length, 1);
   assert.match(grades.students.find(s => s.id.endsWith('_Mohtashami')).results['seminar-06'].reportUrl, /seminar-6\/README.md$/);
 });
