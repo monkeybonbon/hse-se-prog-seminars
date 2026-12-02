@@ -7,7 +7,8 @@ test('teacher grades: aliases, missing versus zero, shared filters, reports and 
   await expect(table.locator('tbody tr')).toHaveCount(47);
   const original = table.locator('tbody tr').filter({ hasText: 'Vikhanskiy' });
   await expect(original.getByLabel('Оценки пока нет')).toHaveCount(2);
-  await expect(table.getByRole('link', { name: 'Ageev, Семинар 6: 0 из 11,5. Открыть отчёт', exact: true })).toBeVisible();
+  await expect(table.getByRole('link', { name: 'Kononov, Семинар 6: 0 из 11,5. Открыть отчёт', exact: true })).toBeVisible();
+  await expect(table.getByRole('link', { name: 'Ageev, Семинар 6: 10 из 11,5. Открыть отчёт', exact: true })).toBeVisible();
   await page.getByLabel('Группа', { exact: true }).selectOption('BPI2651');
   await page.getByPlaceholder('Поиск по фамилии').fill('Vikhanskiy');
   await page.getByLabel('Семинар', { exact: true }).selectOption('seminar-06');

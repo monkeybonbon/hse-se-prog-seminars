@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:24:51.854Z",
+  "updatedAt": "2026-12-02T09:13:04.998Z",
   "seminars": [
     {
       "id": "seminar-03",
@@ -43,7 +43,7 @@
           "reportUrl": "https://github.com/monkeybonbon/hse-se-prog-seminars/blob/BPI2610_Ageev/submissions/seminar-05/README.md"
         },
         "seminar-06": {
-          "score": 0,
+          "score": 10,
           "maximum": 11.5,
           "reportUrl": "https://github.com/monkeybonbon/hse-se-prog-seminars/blob/BPI2610_Ageev/submissions/seminar-06/README.md"
         }
