@@ -2,11 +2,11 @@
 #include <string.h>
 
 int append_bang(char *s, size_t capacity) {
-    if (sizeof(s) == capacity) {
+    size_t len = strlen(s);
+    if (len + 1 >= capacity) {
         return 0;
-    } else {
-        s[strlen(s)] = '!';
-        s[strlen(s)] = '\n';
-        return 1;
     }
+    s[len] = '!';
+    s[len + 1] = '\0';
+    return 1;
 }
