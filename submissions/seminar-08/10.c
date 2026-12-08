@@ -2,7 +2,7 @@
 #include "string.h"
 
 size_t split_commas(char *s, char *parts[]) {
-    int ind = 0;
+    size_t ind = 0;
     int fl = 1;
     int n = strlen(s);
     for (int i = 0; i <= n; ++i) {
