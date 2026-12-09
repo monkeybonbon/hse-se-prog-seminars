@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <limits.h>
+
+int parse_binary(const char *s, unsigned *out) {
+    unsigned res = 0;
+    if (s[0] == '\0') return 0;
+    for (size_t i = 0; s[i] != '\0'; ++i) {
+        if (s[i] != '0' && s[i] != '1') return 0;
+        unsigned bit = s[i] - '0';
+        if (res > (UINT_MAX - bit) / 2) return 0;
+        res = res * 2 + bit;
+    }
+    *out = res;
+    return 1;
+}
+
+int main(void) {
+    unsigned out = 0;
+    int res = parse_binary("1011", &out);
+    printf("%d %u\n", res, out);
+    res = parse_binary("000", &out);
+    printf("%d %u\n", res, out);
+    printf("%d\n", parse_binary("10a", &out));
+    printf("%d\n", parse_binary("", &out));
+    return 0;
+}
