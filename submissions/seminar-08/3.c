@@ -1,0 +1,1 @@
+scanf("%5s", word); // N=5 (1 байт под '\0'); для "abcdef gh" -> word="abcde", дальше 'f'
