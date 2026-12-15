@@ -332,3 +332,6 @@ char a[6] = "Hello" (6 т.к надо место для '\0')
 char buf[1024];
 fgets(buf, sizeof(buf), stdin); (чтобы пробелы вошли в строку)
 printf("%s\n", buf);
+
+
+## Префикс функций
