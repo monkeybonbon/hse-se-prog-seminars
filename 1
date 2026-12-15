@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[] = "ababacaba";
+    int n = strlen(s);
+    int pi[20] = {0}; 
+
+    for (int i = 1; i < n; i++) {
+        
+        for (int len = 1; len <= i; len++) {
+           
+            if (strncmp(s, s + i - len + 1, len) == 0) {
+                pi[i] = len; 
+            }
+        }
+    }
+
+    printf("Префикс-функция: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", pi[i]);
+    }
+    printf("\n");
+
+    int last_len = pi[n - 1];
+    printf("Префикс: %.*s\n", last_len, s);
+
+    return 0;
+}

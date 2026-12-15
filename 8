@@ -1,0 +1,20 @@
+#include <stddef.h>
+
+size_t repeated_block_lengths(const size_t *pi, size_t n, size_t *out) {
+    if (n == 0 || pi == NULL || out == NULL) {
+        return 0;
+    }
+
+    size_t count = 0;
+    size_t k = pi[n - 1];
+
+    while (k > 0) {
+        size_t block_len = n - k;
+        if (n % block_len == 0) {
+            out[count++] = block_len;
+        }
+        k = pi[k - 1];
+    }
+
+    return count;
+}
